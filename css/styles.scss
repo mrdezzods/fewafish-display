@@ -40,6 +40,7 @@
     width: min(100vw, calc(100dvh * 9 / 16));
     height: min(100dvh, calc(100vw * 16 / 9));
     position:relative;
+    display:flex; flex-direction:column;
     background: linear-gradient(180deg, var(--ice) 0%, var(--ice) 55%, var(--ice-deep) 100%);
     color: var(--ink);
     overflow:hidden;
@@ -48,6 +49,7 @@
   /* ---------- header ---------- */
   .header{
     position:relative;
+    flex:0 0 auto;
     height: 45cqw;
     background: radial-gradient(120% 140% at 20% -10%, #124957 0%, var(--sea-deep) 55%, #082830 100%);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -94,7 +96,8 @@
   /* ---------- status hero ---------- */
   .hero{
     position:relative;
-    padding: 8.89cqw 7.41cqw 5.93cqw;
+    flex:0 0 auto;
+    padding: 5.19cqw 7.41cqw 3.7cqw;
     text-align:center;
     display:flex; flex-direction:column; align-items:center;
   }
@@ -102,9 +105,9 @@
     font-size:clamp(11px, 1.76cqw, 38px); font-weight:800; letter-spacing:.38em; color: var(--ink-dim);
   }
   .badge{
-    margin-top:2.41cqw;
+    margin-top:1.85cqw;
     display:inline-flex; align-items:center; gap:1.3cqw;
-    padding: 1.3cqw 3.15cqw;
+    padding: 0.93cqw 3.15cqw;
     border-radius:999px;
     font-size:clamp(14px, 2.41cqw, 52px); font-weight:800; letter-spacing:.06em;
     background: var(--coral); color:#fff;
@@ -118,31 +121,41 @@
   @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.45; transform:scale(.72);} }
 
   .clock{
-    margin-top: 3.33cqw;
+    margin-top: 2.22cqw;
     font-family:'Manrope', sans-serif; font-weight:800;
-    font-size:clamp(56px, 18.15cqw, 400px); line-height:1; letter-spacing:-.02em;
+    font-size:clamp(48px, 14.81cqw, 320px); line-height:1; letter-spacing:-.02em;
     font-variant-numeric: tabular-nums;
     color: var(--sea-deep);
   }
   .subline{
-    margin-top: 2.04cqw;
+    margin-top: 1.48cqw;
     font-size: clamp(15px, 2.59cqw, 56px); font-weight:600; color: var(--ink-dim);
   }
   .subline strong{ color: var(--ink); font-weight:700; }
 
   /* ---------- hours ledger ---------- */
+  /* flex:1 + min-height:0 makes the ledger (and, in turn, .rows and each
+     .row below) consume exactly whatever vertical space remains between
+     the hero and the footer, instead of a fixed cqw height. That way all
+     7 days always fit and are never clipped or covered by the footer,
+     no matter how short the viewport gets. */
   .ledger{
     position:relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display:flex; flex-direction:column;
     margin: 0 7.41cqw;
-    padding: 4.07cqw 4.26cqw 3.7cqw;
+    padding: 2.96cqw 4.26cqw 2.59cqw;
     background: #fff;
     border-radius: 2.59cqw;
     border: 1px solid var(--line);
     box-shadow: 0 2.78cqw 5.56cqw -3.15cqw rgba(12,54,64,.25);
+    overflow:hidden;
   }
   .ledger-title{
+    flex:0 0 auto;
     display:flex; align-items:baseline; justify-content:space-between;
-    margin-bottom: 1.67cqw;
+    margin-bottom: 1.11cqw;
   }
   .ledger-title h2{
     margin:0; font-family:'Fraunces', serif; font-weight:600; font-size:clamp(20px, 3.33cqw, 72px); color: var(--sea-deep);
@@ -150,12 +163,14 @@
   .ledger-title span{
     font-size:clamp(10px, 1.57cqw, 34px); font-weight:700; letter-spacing:.22em; color: var(--coral);
   }
-  .rows{ display:flex; flex-direction:column; }
+  .rows{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   .row{
+    flex:1 1 auto; min-height:0;
     display:flex; align-items:center; justify-content:space-between;
-    padding: 1.94cqw 1.85cqw;
+    padding: 1.3cqw 1.85cqw;
     border-top: 1px solid var(--line);
     font-size: clamp(16px, 2.69cqw, 58px);
+    overflow:hidden;
   }
   .row:first-child{ border-top:none; }
   .row .day{ font-weight:700; color: var(--ink); }
@@ -163,7 +178,7 @@
   .row.closed .time{ font-style:italic; color:#B4444C; font-weight:600; }
   .row.today{
     background: linear-gradient(90deg, rgba(255,111,82,.10), rgba(255,111,82,.02));
-    margin: 0 -1.85cqw; padding: 1.94cqw 1.85cqw; border-radius: 1.48cqw; border-top-color: transparent;
+    margin: 0 -1.85cqw; padding: 1.3cqw 1.85cqw; border-radius: 1.48cqw; border-top-color: transparent;
   }
   .row.today .day{ color: var(--coral-deep); }
   .row.today .time{ color: var(--coral-deep); }
@@ -173,12 +188,15 @@
   }
 
   /* ---------- footer ---------- */
+  /* In normal flow (not absolutely positioned) so it always sits after
+     the ledger instead of floating on top of it — the ledger's rows can
+     never end up hidden underneath it. */
   .footer{
-    position:absolute; left:0; right:0; bottom:0; height: 32.96cqw;
+    position:relative; flex:0 0 auto; height: 27cqw;
     background: var(--sea-deep);
     color: var(--on-dark);
     display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-    padding: 0 6.48cqw 5.19cqw;
+    padding: 0 6.48cqw 3.7cqw;
     text-align:center;
     overflow:hidden;
   }
