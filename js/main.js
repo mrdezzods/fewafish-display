@@ -1,5 +1,5 @@
   (function(){
-    var schedule = { 0:[9,19], 1:null, 2:[9,19], 3:[9,19], 4:[9,19], 5:[9,19], 6:[9,19] };
+    var schedule = { 0:[10,17], 1:null, 2:[10,18], 3:[10,18], 4:[10,18], 5:[10,18], 6:[10,18] };
     var dayNamesNl = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
 
     function brusselsNow(){
